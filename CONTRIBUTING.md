@@ -1,6 +1,6 @@
-# Contributing to vinext
+# Contributing to xnext
 
-vinext was born from an experiment in pushing AI to its limits. Almost every line of code in this repo was written by AI, and every pull request is both created and reviewed by AI agents. We welcome human contributions, but if you want to have a good time in this repo, you're going to want to use AI.
+xnext was born from an experiment in pushing AI to its limits. Almost every line of code in this repo was written by AI, and every pull request is both created and reviewed by AI agents. We welcome human contributions, but if you want to have a good time in this repo, you're going to want to use AI.
 
 ## Recommended setup
 
@@ -28,7 +28,7 @@ For browser-level debugging (verifying rendered output, client-side navigation, 
 
 ## What to work on
 
-Check the [open issues](https://github.com/cloudflare/vinext/issues). Issues labeled `post-launch` are known gaps we're planning to address. If you're looking to contribute, those are a good place to start.
+Check the [open issues](https://github.com/cloudflare/xnext/issues). Issues labeled `post-launch` are known gaps we're planning to address. If you're looking to contribute, those are a good place to start.
 
 ## Project structure
 

@@ -50,7 +50,7 @@ jobs:
 
       - run: pnpm install
 
-      - name: Build vinext plugin
+      - name: Build XNext plugin
         run: pnpm run build
 
       - name: Build example
@@ -64,7 +64,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: examples/benchmarks
-          command: d1 migrations apply vinext-benchmarks --remote
+          command: d1 migrations apply XNext-benchmarks --remote
 
       - name: Deploy to Cloudflare Workers (Production)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -130,13 +130,13 @@ jobs:
               issue_number: prNumber,
             });
             
-            const marker = '<!-- vinext-deploy-previews -->';
+            const marker = '<!-- XNext-deploy-previews -->';
             const existingComment = comments.find(c => c.body?.includes(marker));
             
             const rows = examples
               .map(e => {
                 const orig = e.original ? `[original](${e.original})` : '';
-                return `| ${e.name} | [preview](https://${alias}-${e.project}.vinext.workers.dev) | [production](https://${e.project}.vinext.workers.dev) | ${orig} |`;
+                return `| ${e.name} | [preview](https://${alias}-${e.project}.XNext.workers.dev) | [production](https://${e.project}.XNext.workers.dev) | ${orig} |`;
               })
               .join('\n');
             

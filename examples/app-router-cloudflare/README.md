@@ -1,6 +1,6 @@
 # App Router on Cloudflare Workers
 
-A minimal example of a Next.js App Router application running on Cloudflare Workers via vinext.
+A minimal example of a Next.js App Router application running on Cloudflare Workers via XNEXT.
 
 Demonstrates server components, client components, dynamic routes, and API route handlers.
 

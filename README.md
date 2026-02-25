@@ -1,94 +1,94 @@
-# vinext
+# XNEXT
 
 The Next.js API surface, reimplemented on Vite.
 
-> **Read the announcement:** [How we rebuilt Next.js with AI in one week](https://blog.cloudflare.com/vinext/)
+> **Read the announcement:** [How we rebuilt Next.js with AI in one week](https://blog.cloudflare.com/XNEXT/)
 
 > 🚧 **Experimental — under heavy development.** This project is an experiment in AI-driven software development. The vast majority of the code, tests, and documentation were written by AI (Claude Code). Humans direct architecture, priorities, and design decisions, but have not reviewed most of the code line-by-line. Treat this accordingly — there will be bugs, rough edges, and things that don't work. Use at your own risk.
 
 ## Quick start
 
-vinext includes an [Agent Skill](https://agentskills.io/home) that handles migration for you. It works with Claude Code, OpenCode, Cursor, Codex, and dozens of other AI coding tools. Install it, open your Next.js project, and tell the AI to migrate:
+XNEXT includes an [Agent Skill](https://agentskills.io/home) that handles migration for you. It works with Claude Code, OpenCode, Cursor, Codex, and dozens of other AI coding tools. Install it, open your Next.js project, and tell the AI to migrate:
 
 ```sh
-npx skills add cloudflare/vinext
+npx skills add cloudflare/XNEXT
 ```
 
 Then open your Next.js project in any supported tool and say:
 
 ```
-migrate this project to vinext
+migrate this project to XNEXT
 ```
 
-The skill handles compatibility checking, dependency installation, config generation, and dev server startup. It knows what vinext supports and will flag anything that needs manual attention.
+The skill handles compatibility checking, dependency installation, config generation, and dev server startup. It knows what XNEXT supports and will flag anything that needs manual attention.
 
 ### Or do it manually
 
 ```bash
-npm install vinext
+npm install XNEXT
 ```
 
-Replace `next` with `vinext` in your scripts:
+Replace `next` with `XNEXT` in your scripts:
 
 ```json
 {
   "scripts": {
-    "dev": "vinext dev",
-    "build": "vinext build",
-    "start": "vinext start"
+    "dev": "XNEXT dev",
+    "build": "XNEXT build",
+    "start": "XNEXT start"
   }
 }
 ```
 
 ```bash
-vinext dev          # Development server with HMR
-vinext build        # Production build
-vinext deploy       # Build and deploy to Cloudflare Workers
+XNEXT dev          # Development server with HMR
+XNEXT build        # Production build
+XNEXT deploy       # Build and deploy to Cloudflare Workers
 ```
 
-vinext auto-detects your `app/` or `pages/` directory, loads `next.config.js`, and configures Vite automatically. No `vite.config.ts` required for basic usage.
+XNEXT auto-detects your `app/` or `pages/` directory, loads `next.config.js`, and configures Vite automatically. No `vite.config.ts` required for basic usage.
 
-Your existing `pages/`, `app/`, `next.config.js`, and `public/` directories work as-is. Run `vinext check` first to scan for known compatibility issues, or use `vinext init` to [automate the full migration](#migrating-an-existing-nextjs-project).
+Your existing `pages/`, `app/`, `next.config.js`, and `public/` directories work as-is. Run `XNEXT check` first to scan for known compatibility issues, or use `XNEXT init` to [automate the full migration](#migrating-an-existing-nextjs-project).
 
 ### CLI reference
 
 | Command | Description |
 |---------|-------------|
-| `vinext dev` | Start dev server with HMR |
-| `vinext build` | Production build (multi-environment for App Router: RSC + SSR + client) |
-| `vinext start` | Start local production server for testing |
-| `vinext deploy` | Build and deploy to Cloudflare Workers |
-| `vinext init` | Migrate a Next.js project to run under vinext |
-| `vinext check` | Scan your Next.js app for compatibility issues before migrating |
-| `vinext lint` | Delegate to eslint or oxlint |
+| `XNEXT dev` | Start dev server with HMR |
+| `XNEXT build` | Production build (multi-environment for App Router: RSC + SSR + client) |
+| `XNEXT start` | Start local production server for testing |
+| `XNEXT deploy` | Build and deploy to Cloudflare Workers |
+| `XNEXT init` | Migrate a Next.js project to run under XNEXT |
+| `XNEXT check` | Scan your Next.js app for compatibility issues before migrating |
+| `XNEXT lint` | Delegate to eslint or oxlint |
 
 Options: `-p / --port <port>`, `-H / --hostname <host>`, `--turbopack` (accepted, no-op).
 
-`vinext deploy` options: `--preview`, `--name <name>`, `--skip-build`, `--dry-run`, `--experimental-tpr`.
+`XNEXT deploy` options: `--preview`, `--name <name>`, `--skip-build`, `--dry-run`, `--experimental-tpr`.
 
-`vinext init` options: `--port <port>` (default: 3001), `--skip-check`, `--force`.
+`XNEXT init` options: `--port <port>` (default: 3001), `--skip-check`, `--force`.
 
 ### Migrating an existing Next.js project
 
-`vinext init` automates the migration in one command:
+`XNEXT init` automates the migration in one command:
 
 ```bash
-npx vinext init
+npx XNEXT init
 ```
 
 This will:
 
-1. Run `vinext check` to scan for compatibility issues
+1. Run `XNEXT check` to scan for compatibility issues
 2. Install `vite` (and `@vitejs/plugin-rsc` for App Router projects) as devDependencies
 3. Rename CJS config files (e.g. `postcss.config.js` -> `.cjs`) to avoid ESM conflicts
 4. Add `"type": "module"` to `package.json`
-5. Add `dev:vinext` and `build:vinext` scripts to `package.json`
+5. Add `dev:XNEXT` and `build:XNEXT` scripts to `package.json`
 6. Generate a minimal `vite.config.ts`
 
-The migration is non-destructive -- your existing Next.js setup continues to work alongside vinext. It does not modify `next.config`, `tsconfig.json`, or any source files, and it does not remove Next.js dependencies.
+The migration is non-destructive -- your existing Next.js setup continues to work alongside XNEXT. It does not modify `next.config`, `tsconfig.json`, or any source files, and it does not remove Next.js dependencies.
 
 ```bash
-npm run dev:vinext    # Start the vinext dev server (port 3001)
+npm run dev:XNEXT    # Start the XNEXT dev server (port 3001)
 npm run dev           # Still runs Next.js as before
 ```
 
@@ -98,12 +98,12 @@ Use `--force` to overwrite an existing `vite.config.ts`, or `--skip-check` to sk
 
 Vite has become the default build tool for modern web frameworks — fast HMR, a clean plugin API, native ESM, and a growing ecosystem. With [`@vitejs/plugin-rsc`](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-rsc) adding React Server Components support, it's now possible to build a full RSC framework on Vite.
 
-vinext is an experiment: can we reimplement the Next.js API surface on Vite, so that existing Next.js applications can run on a completely different toolchain? The answer, so far, is mostly yes — about 94% of the API surface works.
+XNEXT is an experiment: can we reimplement the Next.js API surface on Vite, so that existing Next.js applications can run on a completely different toolchain? The answer, so far, is mostly yes — about 94% of the API surface works.
 
-The current deployment target is Cloudflare Workers — zero cold starts, global by default, integrated platform (KV, R2, D1, AI). The `vinext deploy` command handles the full build-and-deploy pipeline. Expanding to other deployment targets is something we'd like to explore.
+The current deployment target is Cloudflare Workers — zero cold starts, global by default, integrated platform (KV, R2, D1, AI). The `XNEXT deploy` command handles the full build-and-deploy pipeline. Expanding to other deployment targets is something we'd like to explore.
 
 **Alternatives worth knowing about:**
-- **[OpenNext](https://opennext.js.org/)** — adapts `next build` output for AWS, Cloudflare, and other platforms. More mature and battle-tested than vinext.
+- **[OpenNext](https://opennext.js.org/)** — adapts `next build` output for AWS, Cloudflare, and other platforms. More mature and battle-tested than XNEXT.
 - **[Next.js self-hosting](https://nextjs.org/docs/app/building-your-application/deploying#self-hosting)** — Next.js can be deployed to any Node.js server, Docker container, or as a static export.
 
 ### Design principles
@@ -116,13 +116,13 @@ The current deployment target is Cloudflare Workers — zero cold starts, global
 ## FAQ
 
 **What is this?**
-vinext is a Vite plugin that reimplements the public Next.js API — routing, server rendering, `next/*` module imports, the CLI — so you can run Next.js applications on Vite instead of the Next.js compiler toolchain. Cloudflare Workers is the current deployment target.
+XNEXT is a Vite plugin that reimplements the public Next.js API — routing, server rendering, `next/*` module imports, the CLI — so you can run Next.js applications on Vite instead of the Next.js compiler toolchain. Cloudflare Workers is the current deployment target.
 
 **Is this a fork of Next.js?**
-No. vinext is an alternative implementation of the Next.js API surface built on Vite. It does import some Next.js types and utilities, but the core is written from scratch. The goal is not to create a competing framework or add features beyond what Next.js offers — it's an experiment in how far AI-driven development and Vite's toolchain can go in replicating an existing, well-defined API surface.
+No. XNEXT is an alternative implementation of the Next.js API surface built on Vite. It does import some Next.js types and utilities, but the core is written from scratch. The goal is not to create a competing framework or add features beyond what Next.js offers — it's an experiment in how far AI-driven development and Vite's toolchain can go in replicating an existing, well-defined API surface.
 
 **How is this different from OpenNext?**
-[OpenNext](https://opennext.js.org/) adapts the *output* of a standard `next build` to run on various platforms. vinext replaces the build entirely — it reimplements the Next.js APIs on Vite from scratch. OpenNext is a great choice if you need production-ready Next.js on non-Vercel platforms today.
+[OpenNext](https://opennext.js.org/) adapts the *output* of a standard `next build` to run on various platforms. XNEXT replaces the build entirely — it reimplements the Next.js APIs on Vite from scratch. OpenNext is a great choice if you need production-ready Next.js on non-Vercel platforms today.
 
 **Can I use this in production?**
 You can, with caution. This is experimental software with known bugs. It works well enough for demos and exploration, but it hasn't been battle-tested with real production traffic.
@@ -131,7 +131,7 @@ You can, with caution. This is experimental software with known bugs. It works w
 Yes. Next.js supports [self-hosting](https://nextjs.org/docs/app/building-your-application/deploying#self-hosting) on Node.js servers, Docker containers, and static exports. If you're happy with the Next.js toolchain and just want to run it somewhere other than Vercel, self-hosting is the simplest path.
 
 **How are you verifying this works?**
-The test suite has over 1,700 Vitest tests and 380 Playwright E2E tests. This includes tests ported directly from the [Next.js test suite](https://github.com/vercel/next.js/tree/canary/test) and [OpenNext's Cloudflare conformance suite](https://github.com/opennextjs/opennextjs-cloudflare), covering routing, SSR, RSC, server actions, caching, metadata, middleware, streaming, and more. Vercel's [App Router Playground](https://github.com/vercel/next-app-router-playground) also runs on vinext as an integration test. See the [Tests](#tests) section and `tests/nextjs-compat/TRACKING.md` for details.
+The test suite has over 1,700 Vitest tests and 380 Playwright E2E tests. This includes tests ported directly from the [Next.js test suite](https://github.com/vercel/next.js/tree/canary/test) and [OpenNext's Cloudflare conformance suite](https://github.com/opennextjs/opennextjs-cloudflare), covering routing, SSR, RSC, server actions, caching, metadata, middleware, streaming, and more. Vercel's [App Router Playground](https://github.com/vercel/next-app-router-playground) also runs on XNEXT as an integration test. See the [Tests](#tests) section and `tests/nextjs-compat/TRACKING.md` for details.
 
 **Who is reviewing this code?**
 Mostly nobody. This is an experiment in seeing how far AI-driven development can go. The test suite is the primary quality gate — not human code review. Contributions and code review are welcome.
@@ -153,10 +153,10 @@ We track the public Next.js API surface and add support for new stable features.
 
 ## Deploying to Cloudflare Workers
 
-`vinext deploy` is the simplest path. It auto-generates the necessary configuration files (`vite.config.ts`, `wrangler.jsonc`, `worker/index.ts`) if they don't exist, builds the application, and deploys to Workers.
+`XNEXT deploy` is the simplest path. It auto-generates the necessary configuration files (`vite.config.ts`, `wrangler.jsonc`, `worker/index.ts`) if they don't exist, builds the application, and deploys to Workers.
 
 ```bash
-vinext deploy
+XNEXT deploy
 ```
 
 The deploy command also auto-detects and fixes common migration issues:
@@ -173,10 +173,10 @@ Both App Router and Pages Router work on Workers with full client-side hydration
 TPR queries Cloudflare zone analytics at deploy time to find which pages actually get traffic, pre-renders only those, and uploads them to KV cache. The result is SSG-level latency for popular pages without pre-rendering your entire site.
 
 ```bash
-vinext deploy --experimental-tpr                    # Pre-render pages covering 90% of traffic
-vinext deploy --experimental-tpr --tpr-coverage 95  # More aggressive coverage
-vinext deploy --experimental-tpr --tpr-limit 500    # Cap at 500 pages
-vinext deploy --experimental-tpr --tpr-window 48    # Use 48h of analytics
+XNEXT deploy --experimental-tpr                    # Pre-render pages covering 90% of traffic
+XNEXT deploy --experimental-tpr --tpr-coverage 95  # More aggressive coverage
+XNEXT deploy --experimental-tpr --tpr-limit 500    # Cap at 500 pages
+XNEXT deploy --experimental-tpr --tpr-window 48    # Use 48h of analytics
 ```
 
 Requires a custom domain (zone analytics are unavailable on `*.workers.dev`) and `CLOUDFLARE_API_TOKEN` with Zone.Analytics read permission.
@@ -184,7 +184,7 @@ Requires a custom domain (zone analytics are unavailable on `*.workers.dev`) and
 For production caching (ISR), use the built-in Cloudflare KV cache handler:
 
 ```ts
-import { KVCacheHandler } from "vinext/cloudflare";
+import { KVCacheHandler } from "XNEXT/cloudflare";
 import { setCacheHandler } from "next/cache";
 
 setCacheHandler(new KVCacheHandler(env.MY_KV_NAMESPACE));
@@ -192,22 +192,22 @@ setCacheHandler(new KVCacheHandler(env.MY_KV_NAMESPACE));
 
 ### Custom Vite configuration
 
-If you need to customize the Vite config, create a `vite.config.ts`. vinext will merge its config with yours. This is required for Cloudflare Workers deployment with the App Router (RSC needs explicit plugin configuration):
+If you need to customize the Vite config, create a `vite.config.ts`. XNEXT will merge its config with yours. This is required for Cloudflare Workers deployment with the App Router (RSC needs explicit plugin configuration):
 
 ```ts
 import { defineConfig } from "vite";
-import vinext from "vinext";
+import XNEXT from "XNEXT";
 import rsc from "@vitejs/plugin-rsc";
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 export default defineConfig({
   plugins: [
-    vinext(),
+    XNEXT(),
     rsc({
       entries: {
-        rsc: "virtual:vinext-rsc-entry",
-        ssr: "virtual:vinext-app-ssr-entry",
-        client: "virtual:vinext-app-browser-entry",
+        rsc: "virtual:XNEXT-rsc-entry",
+        ssr: "virtual:XNEXT-app-ssr-entry",
+        client: "virtual:XNEXT-app-browser-entry",
       },
     }),
     cloudflare({
@@ -225,13 +225,13 @@ These are deployed to Cloudflare Workers and updated on every push to `main`:
 
 | Example | Description | URL |
 |---------|-------------|-----|
-| App Router Playground | [Vercel's Next.js App Router Playground](https://github.com/vercel/next-app-router-playground) running on vinext | [app-router-playground.vinext.workers.dev](https://app-router-playground.vinext.workers.dev) |
-| Hacker News | HN clone (App Router, RSC) | [hackernews.vinext.workers.dev](https://hackernews.vinext.workers.dev) |
-| Nextra Docs | Nextra docs site (MDX, App Router) | [nextra-docs-template.vinext.workers.dev](https://nextra-docs-template.vinext.workers.dev) |
-| App Router (minimal) | Minimal App Router on Workers | [app-router-cloudflare.vinext.workers.dev](https://app-router-cloudflare.vinext.workers.dev) |
-| Pages Router (minimal) | Minimal Pages Router on Workers | [pages-router-cloudflare.vinext.workers.dev](https://pages-router-cloudflare.vinext.workers.dev) |
-| RealWorld API | REST API routes example | [realworld-api-rest.vinext.workers.dev](https://realworld-api-rest.vinext.workers.dev) |
-| Benchmarks Dashboard | Build performance tracking over time (D1-backed) | [benchmarks.vinext.workers.dev](https://benchmarks.vinext.workers.dev) |
+| App Router Playground | [Vercel's Next.js App Router Playground](https://github.com/vercel/next-app-router-playground) running on XNEXT | [app-router-playground.XNEXT.workers.dev](https://app-router-playground.XNEXT.workers.dev) |
+| Hacker News | HN clone (App Router, RSC) | [hackernews.XNEXT.workers.dev](https://hackernews.XNEXT.workers.dev) |
+| Nextra Docs | Nextra docs site (MDX, App Router) | [nextra-docs-template.XNEXT.workers.dev](https://nextra-docs-template.XNEXT.workers.dev) |
+| App Router (minimal) | Minimal App Router on Workers | [app-router-cloudflare.XNEXT.workers.dev](https://app-router-cloudflare.XNEXT.workers.dev) |
+| Pages Router (minimal) | Minimal Pages Router on Workers | [pages-router-cloudflare.XNEXT.workers.dev](https://pages-router-cloudflare.XNEXT.workers.dev) |
+| RealWorld API | REST API routes example | [realworld-api-rest.XNEXT.workers.dev](https://realworld-api-rest.XNEXT.workers.dev) |
+| Benchmarks Dashboard | Build performance tracking over time (D1-backed) | [benchmarks.XNEXT.workers.dev](https://benchmarks.XNEXT.workers.dev) |
 
 ## API coverage
 
@@ -341,20 +341,20 @@ These are intentional exclusions:
 
 ## Known limitations
 
-- **Image optimization doesn't happen at build time.** Remote images work via `@unpic/react` (auto-detects 28 CDN providers). Local images are routed through a `/_vinext/image` endpoint that can resize and transcode on Cloudflare Workers (via the Images binding) in production, but no build-time optimization or static resizing occurs.
+- **Image optimization doesn't happen at build time.** Remote images work via `@unpic/react` (auto-detects 28 CDN providers). Local images are routed through a `/_XNEXT/image` endpoint that can resize and transcode on Cloudflare Workers (via the Images binding) in production, but no build-time optimization or static resizing occurs.
 - **Google Fonts are loaded from the CDN, not self-hosted.** No `size-adjust` fallback font metrics. Local fonts work but `@font-face` CSS is injected at runtime, not extracted at build time.
 - **`useSelectedLayoutSegment(s)`** derives segments from the pathname rather than being truly layout-aware. May differ from Next.js in edge cases with parallel routes.
 - **Route segment config** — `runtime` and `preferredRegion` are ignored (everything runs in the same environment).
-- **Node.js production server (`vinext start`)** works for testing but is less complete than Workers deployment. Cloudflare Workers is the primary target.
-- **Native Node modules (sharp, resvg, satori, lightningcss, @napi-rs/canvas)** crash Vite's RSC dev environment. Dynamic OG image/icon routes using these work in production builds but not in dev mode. These are auto-stubbed during `vinext deploy`.
+- **Node.js production server (`XNEXT start`)** works for testing but is less complete than Workers deployment. Cloudflare Workers is the primary target.
+- **Native Node modules (sharp, resvg, satori, lightningcss, @napi-rs/canvas)** crash Vite's RSC dev environment. Dynamic OG image/icon routes using these work in production builds but not in dev mode. These are auto-stubbed during `XNEXT deploy`.
 
 ## Benchmarks
 
 > **Caveat:** Benchmarks are hard to get right and these are early results. Take them as directional, not definitive.
 
-These benchmarks measure **compilation and bundling speed**, not production serving performance. Next.js and vinext have fundamentally different default approaches: Next.js statically pre-renders pages at build time (making builds slower but production serving faster for static content), while vinext server-renders all pages on each request. To make the comparison apples-to-apples, the benchmark app uses `export const dynamic = "force-dynamic"` to disable Next.js static pre-rendering — both frameworks are doing the same work: compiling, bundling, and preparing server-rendered routes.
+These benchmarks measure **compilation and bundling speed**, not production serving performance. Next.js and XNEXT have fundamentally different default approaches: Next.js statically pre-renders pages at build time (making builds slower but production serving faster for static content), while XNEXT server-renders all pages on each request. To make the comparison apples-to-apples, the benchmark app uses `export const dynamic = "force-dynamic"` to disable Next.js static pre-rendering — both frameworks are doing the same work: compiling, bundling, and preparing server-rendered routes.
 
-The benchmark app is a shared 33-route App Router application (server components, client components, dynamic routes, nested layouts, API routes) built identically by both tools. We compare Next.js 16 (Turbopack) against vinext on both Vite 7 (Rollup) and Vite 8 (Rolldown). Turbopack and Rolldown both parallelize across cores, so results on machines with more cores may differ significantly.
+The benchmark app is a shared 33-route App Router application (server components, client components, dynamic routes, nested layouts, API routes) built identically by both tools. We compare Next.js 16 (Turbopack) against XNEXT on both Vite 7 (Rollup) and Vite 8 (Rolldown). Turbopack and Rolldown both parallelize across cores, so results on machines with more cores may differ significantly.
 
 We measure three things:
 
@@ -362,7 +362,7 @@ We measure three things:
 - **Client bundle size** — gzipped output of each build.
 - **Dev server cold start** — 10 runs, randomized execution order. Vite's dependency optimizer cache is cleared before each run.
 
-Benchmarks run on GitHub CI runners (2-core Ubuntu) on every merge to `main`. See the launch numbers in the [announcement blog post](https://blog.cloudflare.com/vinext/) and the latest results at **[benchmarks.vinext.workers.dev](https://benchmarks.vinext.workers.dev)**.
+Benchmarks run on GitHub CI runners (2-core Ubuntu) on every merge to `main`. See the launch numbers in the [announcement blog post](https://blog.cloudflare.com/XNEXT/) and the latest results at **[benchmarks.XNEXT.workers.dev](https://benchmarks.XNEXT.workers.dev)**.
 
 <details>
 <summary>Why the bundle size difference?</summary>
@@ -370,7 +370,7 @@ Benchmarks run on GitHub CI runners (2-core Ubuntu) on every merge to `main`. Se
 Analysis of the build output shows two main factors:
 
 1. **Tree-shaking**: Vite/Rollup produces a smaller React+ReactDOM bundle than Next.js/Turbopack. Rollup's more aggressive dead-code elimination accounts for roughly half the overall difference.
-2. **Framework overhead**: Next.js ships more client-side infrastructure (router, Turbopack runtime loader, prefetching, error handling) than vinext's lighter client runtime.
+2. **Framework overhead**: Next.js ships more client-side infrastructure (router, Turbopack runtime loader, prefetching, error handling) than XNEXT's lighter client runtime.
 
 Both frameworks ship the same app code and the same RSC client runtime (`react-server-dom-webpack`). The difference is in how much of React's internals survive tree-shaking and how much framework plumbing each tool adds.
 
@@ -380,7 +380,7 @@ Reproduce with `node benchmarks/run.mjs --runs=5 --dev-runs=10`. Exact framework
 
 ## Architecture
 
-vinext is a Vite plugin that:
+XNEXT is a Vite plugin that:
 
 1. **Resolves all `next/*` imports** to local shim modules that reimplement the Next.js API using standard Web APIs and React primitives.
 2. **Scans your `pages/` and `app/` directories** to build a file-system router matching Next.js conventions.
@@ -407,13 +407,13 @@ Request → RSC entry (Vite rsc environment) → Route match → Build layout/pa
 ## Project structure
 
 ```
-packages/vinext/
+packages/XNEXT/
   src/
     index.ts              # Main plugin — resolve aliases, config, virtual modules
-    cli.ts                # vinext CLI (dev/build/start/deploy/init/check/lint)
+    cli.ts                # XNEXT CLI (dev/build/start/deploy/init/check/lint)
     check.ts              # Compatibility scanner
     deploy.ts             # Cloudflare Workers deployment
-    init.ts               # vinext init — one-command migration for Next.js apps
+    init.ts               # XNEXT init — one-command migration for Next.js apps
     client/
       entry.ts            # Client-side hydration entry
     routing/
@@ -459,26 +459,26 @@ pnpm run lint         # Linting (oxlint)
 
 E2E tests cover Pages Router (dev + production), App Router (dev), and both routers on Cloudflare Workers via `wrangler dev`.
 
-The [Vercel App Router Playground](https://github.com/vercel/next-app-router-playground) runs on vinext as an integration test — see it live at [app-router-playground.vinext.workers.dev](https://app-router-playground.vinext.workers.dev).
+The [Vercel App Router Playground](https://github.com/vercel/next-app-router-playground) runs on XNEXT as an integration test — see it live at [app-router-playground.XNEXT.workers.dev](https://app-router-playground.XNEXT.workers.dev).
 
 ## Local setup (from source)
 
 If you're working from the repo instead of installing from npm:
 
 ```bash
-git clone https://github.com/cloudflare/vinext.git
-cd vinext
+git clone https://github.com/cloudflare/XNEXT.git
+cd XNEXT
 pnpm install
 pnpm run build
 ```
 
-This compiles the vinext package to `packages/vinext/dist/`. For active development, use `pnpm --filter vinext run dev` to run `tsc --watch`.
+This compiles the XNEXT package to `packages/XNEXT/dist/`. For active development, use `pnpm --filter XNEXT run dev` to run `tsc --watch`.
 
 To use it against an external Next.js app, link the built package:
 
 ```bash
 # From your Next.js project directory:
-pnpm link /path/to/vinext/packages/vinext
+pnpm link /path/to/XNEXT/packages/XNEXT
 ```
 
 Or add it to your `package.json` as a file dependency:
@@ -486,12 +486,12 @@ Or add it to your `package.json` as a file dependency:
 ```json
 {
   "dependencies": {
-    "vinext": "file:/path/to/vinext/packages/vinext"
+    "XNEXT": "file:/path/to/XNEXT/packages/XNEXT"
   }
 }
 ```
 
-vinext has peer dependencies on `react ^19.2.4`, `react-dom ^19.2.4`, and `vite ^7.0.0`. Then replace `next` with `vinext` in your scripts and run as normal.
+XNEXT has peer dependencies on `react ^19.2.4`, `react-dom ^19.2.4`, and `vite ^7.0.0`. Then replace `next` with `XNEXT` in your scripts and run as normal.
 
 ## Contributing
 
@@ -501,7 +501,7 @@ This project is experimental and under active development. Issues and PRs are we
 
 If something doesn't work with your Next.js app, please file an issue — we want to hear about it.
 
-Before you do, try pointing an AI agent at the problem. Open your project with Claude Code, Cursor, OpenCode, or whatever you use, and ask it to figure out why your app isn't working with vinext. In our experience, agents are very good at tracing through the vinext source, identifying the gap or bug, and often producing a fix or at least a clear diagnosis. An issue that includes "here's what the agent found" is significantly more actionable than "it doesn't work."
+Before you do, try pointing an AI agent at the problem. Open your project with Claude Code, Cursor, OpenCode, or whatever you use, and ask it to figure out why your app isn't working with XNEXT. In our experience, agents are very good at tracing through the XNEXT source, identifying the gap or bug, and often producing a fix or at least a clear diagnosis. An issue that includes "here's what the agent found" is significantly more actionable than "it doesn't work."
 
 Even a partial diagnosis helps — stack traces, which `next/*` import is involved, whether it's a dev or production build issue, App Router vs Pages Router. The more context, the faster we can fix it.
 

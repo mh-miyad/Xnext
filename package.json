@@ -1,9 +1,9 @@
 {
-  "name": "vinext-monorepo",
+  "name": "xnext-monorepo",
   "private": true,
   "packageManager": "pnpm@10.30.0",
   "scripts": {
-    "build": "pnpm --filter vinext run build",
+    "build": "pnpm --filter xnext run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsgo --noEmit",
@@ -33,7 +33,10 @@
   },
   "pnpm": {
     "peerDependencyRules": {
-      "ignoreMissing": ["next", "webpack"]
+      "ignoreMissing": [
+        "next",
+        "webpack"
+      ]
     },
     "onlyBuiltDependencies": [
       "better-sqlite3",

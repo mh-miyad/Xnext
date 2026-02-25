@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
-import vinext from "vinext";
+import xnext from "xnext";
 
 export default defineConfig({
-  plugins: [vinext()],
+  plugins: [xnext()],
 });

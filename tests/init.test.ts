@@ -9,14 +9,14 @@ import {
   getInitDeps,
   isDepInstalled,
   type InitOptions,
-} from "../packages/vinext/src/init.js";
+} from "../packages/xnext/src/init.js";
 
 // ─── Test Helpers ────────────────────────────────────────────────────────────
 
 let tmpDir: string;
 
 function createTmpDir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "vinext-init-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "xnext-init-test-"));
 }
 
 function writeFile(dir: string, relativePath: string, content: string): void {
@@ -167,14 +167,14 @@ afterEach(() => {
 describe("generateViteConfig", () => {
   it("generates App Router config with RSC plugin", () => {
     const config = generateViteConfig(true);
-    expect(config).toContain('import vinext from "vinext"');
-    expect(config).toContain("vinext()");
+    expect(config).toContain('import xnext from "xnext"');
+    expect(config).toContain("xnext()");
   });
 
   it("generates Pages Router config without RSC", () => {
     const config = generateViteConfig(false);
-    expect(config).toContain('import vinext from "vinext"');
-    expect(config).toContain("vinext()");
+    expect(config).toContain('import xnext from "xnext"');
+    expect(config).toContain("xnext()");
     expect(config).not.toContain("plugin-rsc");
     expect(config).not.toContain("rsc(");
   });
@@ -193,17 +193,17 @@ describe("generateViteConfig", () => {
 // ─── Unit Tests: addScripts ──────────────────────────────────────────────────
 
 describe("addScripts", () => {
-  it("adds dev:vinext and build:vinext scripts", () => {
+  it("adds dev:xnext and build:xnext scripts", () => {
     setupProject(tmpDir, { router: "app" });
 
     const added = addScripts(tmpDir, 3001);
 
-    expect(added).toContain("dev:vinext");
-    expect(added).toContain("build:vinext");
+    expect(added).toContain("dev:xnext");
+    expect(added).toContain("build:xnext");
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("vite dev --port 3001");
-    expect(pkg.scripts["build:vinext"]).toBe("vite build");
+    expect(pkg.scripts["dev:xnext"]).toBe("vite dev --port 3001");
+    expect(pkg.scripts["build:xnext"]).toBe("vite build");
   });
 
   it("uses custom port", () => {
@@ -212,22 +212,22 @@ describe("addScripts", () => {
     addScripts(tmpDir, 4000);
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("vite dev --port 4000");
+    expect(pkg.scripts["dev:xnext"]).toBe("vite dev --port 4000");
   });
 
   it("does not overwrite existing scripts", () => {
     setupProject(tmpDir, {
       router: "app",
-      extraPkg: { scripts: { "dev:vinext": "custom-command" } },
+      extraPkg: { scripts: { "dev:xnext": "custom-command" } },
     });
 
     const added = addScripts(tmpDir, 3001);
 
-    expect(added).not.toContain("dev:vinext");
-    expect(added).toContain("build:vinext");
+    expect(added).not.toContain("dev:xnext");
+    expect(added).toContain("build:xnext");
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("custom-command");
+    expect(pkg.scripts["dev:xnext"]).toBe("custom-command");
   });
 
   it("creates scripts object if missing", () => {
@@ -235,9 +235,9 @@ describe("addScripts", () => {
 
     const added = addScripts(tmpDir, 3001);
 
-    expect(added).toContain("dev:vinext");
+    expect(added).toContain("dev:xnext");
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBeDefined();
+    expect(pkg.scripts["dev:xnext"]).toBeDefined();
   });
 
   it("returns empty array when no package.json", () => {
@@ -249,16 +249,16 @@ describe("addScripts", () => {
 // ─── Unit Tests: getInitDeps / isDepInstalled ────────────────────────────────
 
 describe("getInitDeps", () => {
-  it("returns vinext + vite + @vitejs/plugin-rsc for App Router", () => {
+  it("returns xnext + vite + @vitejs/plugin-rsc for App Router", () => {
     const deps = getInitDeps(true);
-    expect(deps).toContain("vinext");
+    expect(deps).toContain("xnext");
     expect(deps).toContain("vite");
     expect(deps).toContain("@vitejs/plugin-rsc");
   });
 
-  it("returns vinext + vite for Pages Router", () => {
+  it("returns xnext + vite for Pages Router", () => {
     const deps = getInitDeps(false);
-    expect(deps).toContain("vinext");
+    expect(deps).toContain("xnext");
     expect(deps).toContain("vite");
     expect(deps).not.toContain("@vitejs/plugin-rsc");
   });
@@ -300,7 +300,7 @@ describe("init — basic functionality", () => {
     expect(fs.existsSync(path.join(tmpDir, "vite.config.ts"))).toBe(true);
 
     const config = readFile(tmpDir, "vite.config.ts");
-    expect(config).toContain('import vinext from "vinext"');
+    expect(config).toContain('import xnext from "xnext"');
   });
 
   it("generates vite.config.ts for Pages Router project", async () => {
@@ -310,7 +310,7 @@ describe("init — basic functionality", () => {
 
     expect(result.generatedViteConfig).toBe(true);
     const config = readFile(tmpDir, "vite.config.ts");
-    expect(config).toContain("vinext()");
+    expect(config).toContain("xnext()");
     expect(config).not.toContain("plugin-rsc");
   });
 
@@ -332,41 +332,41 @@ describe("init — basic functionality", () => {
     expect(result.addedTypeModule).toBe(false);
   });
 
-  it("adds dev:vinext and build:vinext scripts", async () => {
+  it("adds dev:xnext and build:xnext scripts", async () => {
     setupProject(tmpDir, { router: "app" });
 
     const { result } = await runInit(tmpDir);
 
-    expect(result.addedScripts).toContain("dev:vinext");
-    expect(result.addedScripts).toContain("build:vinext");
+    expect(result.addedScripts).toContain("dev:xnext");
+    expect(result.addedScripts).toContain("build:xnext");
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("vite dev --port 3001");
-    expect(pkg.scripts["build:vinext"]).toBe("vite build");
+    expect(pkg.scripts["dev:xnext"]).toBe("vite dev --port 3001");
+    expect(pkg.scripts["build:xnext"]).toBe("vite build");
   });
 
-  it("uses custom port in dev:vinext script", async () => {
+  it("uses custom port in dev:xnext script", async () => {
     setupProject(tmpDir, { router: "app" });
 
     await runInit(tmpDir, { port: 4000 });
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("vite dev --port 4000");
+    expect(pkg.scripts["dev:xnext"]).toBe("vite dev --port 4000");
   });
 
   it("does not overwrite existing scripts", async () => {
     setupProject(tmpDir, {
       router: "app",
-      extraPkg: { scripts: { "dev:vinext": "custom-command" } },
+      extraPkg: { scripts: { "dev:xnext": "custom-command" } },
     });
 
     const { result } = await runInit(tmpDir);
 
-    expect(result.addedScripts).not.toContain("dev:vinext");
-    expect(result.addedScripts).toContain("build:vinext");
+    expect(result.addedScripts).not.toContain("dev:xnext");
+    expect(result.addedScripts).toContain("build:xnext");
 
     const pkg = readPkg(tmpDir) as { scripts: Record<string, string> };
-    expect(pkg.scripts["dev:vinext"]).toBe("custom-command");
+    expect(pkg.scripts["dev:xnext"]).toBe("custom-command");
   });
 });
 
@@ -398,12 +398,12 @@ describe("init — CJS config renaming", () => {
 // ─── Dependency Installation ─────────────────────────────────────────────────
 
 describe("init — dependency installation", () => {
-  it("detects missing vinext and vite dependencies and installs them", async () => {
+  it("detects missing xnext and vite dependencies and installs them", async () => {
     setupProject(tmpDir, { router: "app" });
 
     const { result } = await runInit(tmpDir);
 
-    expect(result.installedDeps).toContain("vinext");
+    expect(result.installedDeps).toContain("xnext");
     expect(result.installedDeps).toContain("vite");
   });
 
@@ -473,8 +473,8 @@ describe("init — guard rails", () => {
     // ESM migration should still happen
     expect(result.addedTypeModule).toBe(true);
     // Scripts should still be added
-    expect(result.addedScripts).toContain("dev:vinext");
-    expect(result.addedScripts).toContain("build:vinext");
+    expect(result.addedScripts).toContain("dev:xnext");
+    expect(result.addedScripts).toContain("build:xnext");
     // But vite config should be skipped
     expect(result.generatedViteConfig).toBe(false);
     expect(result.skippedViteConfig).toBe(true);
@@ -489,7 +489,7 @@ describe("init — guard rails", () => {
     expect(result.generatedViteConfig).toBe(true);
     expect(result.skippedViteConfig).toBe(false);
     const config = readFile(tmpDir, "vite.config.ts");
-    expect(config).toContain("vinext()");
+    expect(config).toContain("xnext()");
   });
 
   it("exits when no package.json exists", async () => {

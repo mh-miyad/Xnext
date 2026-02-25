@@ -6,7 +6,7 @@
  * a real attack vector that has been exploited in production SSR frameworks.
  */
 import { describe, it, expect } from "vitest";
-import { safeJsonStringify } from "../packages/vinext/src/server/html.js";
+import { safeJsonStringify } from "../packages/xnext/src/server/html.js";
 
 // ---------------------------------------------------------------------------
 // Core escaping behavior
@@ -355,7 +355,7 @@ describe("safeJsonStringify", () => {
         params: { id: "123" },
       };
 
-      const scriptContent = `<script>self.__VINEXT_RSC__=${safeJsonStringify(embedData)}</script>`;
+      const scriptContent = `<script>self.__xnext_RSC__=${safeJsonStringify(embedData)}</script>`;
 
       const openTags = scriptContent.match(/<script>/g);
       const closeTags = scriptContent.match(/<\/script>/g);
@@ -367,7 +367,7 @@ describe("safeJsonStringify", () => {
       const locale = '</script><script>alert("locale")</script>';
       const locales = ["en", locale, "fr"];
 
-      const script = `<script>window.__VINEXT_LOCALE__=${safeJsonStringify(locale)};window.__VINEXT_LOCALES__=${safeJsonStringify(locales)}</script>`;
+      const script = `<script>window.__xnext_LOCALE__=${safeJsonStringify(locale)};window.__xnext_LOCALES__=${safeJsonStringify(locales)}</script>`;
 
       const openTags = script.match(/<script>/g);
       const closeTags = script.match(/<\/script>/g);

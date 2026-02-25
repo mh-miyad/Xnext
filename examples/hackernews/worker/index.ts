@@ -2,7 +2,7 @@
  * Cloudflare Worker entry point for the Hacker News example.
  *
  * Based on vercel/next-react-server-components — a Hacker News clone
- * using React Server Components, now running on vinext + Cloudflare Workers.
+ * using React Server Components, now running on xnext + Cloudflare Workers.
  */
 
 export default {
@@ -32,7 +32,7 @@ export default {
 
       return new Response(String(result), { status: 200 });
     } catch (error) {
-      console.error("[vinext] Worker error:", error);
+      console.error("[xnext] Worker error:", error);
       return new Response(
         `Internal Server Error: ${error instanceof Error ? error.message : String(error)}`,
         { status: 500 },

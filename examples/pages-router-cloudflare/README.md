@@ -1,6 +1,6 @@
 # Pages Router on Cloudflare Workers
 
-A minimal example of a Next.js Pages Router application running on Cloudflare Workers via vinext.
+A minimal example of a Next.js Pages Router application running on Cloudflare Workers via XNEXT.
 
 Demonstrates `getServerSideProps`, `next/head`, `next/link`, dynamic routes, and API routes.
 

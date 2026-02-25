@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
-import vinext from "vinext";
+import xnext from "xnext";
 
 export default defineConfig({
-  plugins: [vinext({ appDir: import.meta.dirname })],
+  plugins: [xnext({ appDir: import.meta.dirname })],
 });

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { createServer, build, type ViteDevServer } from "vite";
 import path from "node:path";
 import fs from "node:fs";
-import vinext from "../packages/vinext/src/index.js";
+import xnext from "../packages/xnext/src/index.js";
 import { PAGES_FIXTURE_DIR, startFixtureServer } from "./helpers.js";
 
 const FIXTURE_DIR = PAGES_FIXTURE_DIR;
@@ -25,7 +25,7 @@ describe("Pages Router integration", () => {
     expect(res.headers.get("content-type")).toContain("text/html");
 
     const html = await res.text();
-    expect(html).toContain("Hello, vinext!");
+    expect(html).toContain("Hello, xnext!");
     expect(html).toContain("This is a Pages Router app running on Vite.");
     expect(html).toContain("Go to About");
   });
@@ -96,13 +96,13 @@ describe("Pages Router integration", () => {
   it("renders next/head tags in SSR HTML <head>", async () => {
     const res = await fetch(`${baseUrl}/`);
     const html = await res.text();
-    // Index page has <Head><title>Hello vinext</title></Head>
+    // Index page has <Head><title>Hello xnext</title></Head>
     // This should appear in the actual <head> of the HTML
     expect(html).toContain("<title");
-    expect(html).toContain("Hello vinext");
+    expect(html).toContain("Hello xnext");
     // The title tag should be in <head>, not in <body>
     const headSection = html.split("</head>")[0];
-    expect(headSection).toContain("Hello vinext");
+    expect(headSection).toContain("Hello xnext");
   });
 
   it("includes __NEXT_DATA__ script tag", async () => {
@@ -138,7 +138,7 @@ describe("Pages Router integration", () => {
     // Custom _document sets lang="en" on <html>
     expect(html).toContain('lang="en"');
     // Custom _document adds a meta description
-    expect(html).toContain("A vinext test app");
+    expect(html).toContain("A xnext test app");
     // Custom _document sets className on body
     expect(html).toContain("custom-body");
   });
@@ -208,7 +208,7 @@ describe("Pages Router integration", () => {
 
   it("applies custom headers from next.config.js", async () => {
     const res = await fetch(`${baseUrl}/api/hello`);
-    expect(res.headers.get("x-custom-header")).toBe("vinext");
+    expect(res.headers.get("x-custom-header")).toBe("xnext");
   });
 
   it("applies beforeFiles rewrites from next.config.js", async () => {
@@ -443,14 +443,14 @@ describe("Virtual server entry generation", () => {
     const testServer = await createServer({
       root: FIXTURE_DIR,
       configFile: false,
-      plugins: [vinext()],
+      plugins: [xnext()],
       server: { port: 0 },
       logLevel: "silent",
     });
 
     try {
       // Load the virtual module through Vite's SSR pipeline
-      const entry = await testServer.ssrLoadModule("virtual:vinext-server-entry");
+      const entry = await testServer.ssrLoadModule("virtual:xnext-server-entry");
 
       // Verify it exports the expected functions
       expect(typeof entry.renderPage).toBe("function");
@@ -468,13 +468,13 @@ describe("Virtual server entry generation", () => {
     const testServer = await createServer({
       root: FIXTURE_DIR,
       configFile: false,
-      plugins: [vinext()],
+      plugins: [xnext()],
       server: { port: 0 },
       logLevel: "silent",
     });
 
     try {
-      const resolved = await testServer.pluginContainer.resolveId("virtual:vinext-client-entry");
+      const resolved = await testServer.pluginContainer.resolveId("virtual:xnext-client-entry");
       expect(resolved).toBeTruthy();
       const loaded = await testServer.pluginContainer.load(resolved!.id);
       expect(loaded).toBeTruthy();
@@ -497,8 +497,8 @@ describe("Virtual server entry generation", () => {
 
 describe("Plugin config", () => {
   it("adds resolve.dedupe for React packages to prevent dual instance errors", async () => {
-    const plugins = vinext() as any[];
-    const configPlugin = plugins.find((p) => p.name === "vinext:config");
+    const plugins = xnext() as any[];
+    const configPlugin = plugins.find((p) => p.name === "xnext:config");
     expect(configPlugin).toBeDefined();
 
     // Call the config hook with a minimal config
@@ -513,8 +513,8 @@ describe("Plugin config", () => {
   });
 
   it("suppresses MODULE_LEVEL_DIRECTIVE warnings from Rollup", async () => {
-    const plugins = vinext() as any[];
-    const configPlugin = plugins.find((p) => p.name === "vinext:config");
+    const plugins = xnext() as any[];
+    const configPlugin = plugins.find((p) => p.name === "xnext:config");
     expect(configPlugin).toBeDefined();
 
     const result = await configPlugin.config({ root: FIXTURE_DIR, plugins: [] });
@@ -555,8 +555,8 @@ describe("Plugin config", () => {
   });
 
   it("preserves user-supplied build.rollupOptions.onwarn", async () => {
-    const plugins = vinext() as any[];
-    const configPlugin = plugins.find((p) => p.name === "vinext:config");
+    const plugins = xnext() as any[];
+    const configPlugin = plugins.find((p) => p.name === "xnext:config");
     expect(configPlugin).toBeDefined();
 
     const userOnwarn = vi.fn();
@@ -597,11 +597,11 @@ describe("Production build", () => {
     await build({
       root: FIXTURE_DIR,
       configFile: false,
-      plugins: [vinext()],
+      plugins: [xnext()],
       logLevel: "silent",
       build: {
         outDir: path.join(outDir, "server"),
-        ssr: "virtual:vinext-server-entry",
+        ssr: "virtual:xnext-server-entry",
         rollupOptions: {
           output: {
             entryFileNames: "entry.js",
@@ -628,14 +628,14 @@ describe("Production build", () => {
     await build({
       root: FIXTURE_DIR,
       configFile: false,
-      plugins: [vinext()],
+      plugins: [xnext()],
       logLevel: "silent",
       build: {
         outDir: path.join(outDir, "client"),
         manifest: true,
         ssrManifest: true,
         rollupOptions: {
-          input: "virtual:vinext-client-entry",
+          input: "virtual:xnext-client-entry",
         },
       },
     });
@@ -662,13 +662,13 @@ describe("Production build", () => {
     expect(jsFiles.length).toBeGreaterThan(0);
 
     // Client bundle should be code-split: framework (React/ReactDOM) in its
-    // own chunk, vinext runtime in another, and the entry bootstrap should be
+    // own chunk, xnext runtime in another, and the entry bootstrap should be
     // small (not a monolithic bundle containing all vendor code).
     const frameworkChunk = jsFiles.find((f: string) => f.startsWith("framework-"));
-    const vinextChunk = jsFiles.find((f: string) => f.startsWith("vinext-"));
-    const entryChunk = jsFiles.find((f: string) => f.includes("vinext-client-entry"));
+    const xnextChunk = jsFiles.find((f: string) => f.startsWith("xnext-"));
+    const entryChunk = jsFiles.find((f: string) => f.includes("xnext-client-entry"));
     expect(frameworkChunk).toBeDefined();
-    expect(vinextChunk).toBeDefined();
+    expect(xnextChunk).toBeDefined();
     expect(entryChunk).toBeDefined();
 
     // The entry chunk should be small (just the hydration bootstrap, not the
@@ -689,24 +689,24 @@ describe("Production build", () => {
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "server"),
-          ssr: "virtual:vinext-server-entry",
+          ssr: "virtual:xnext-server-entry",
           rollupOptions: { output: { entryFileNames: "entry.js" } },
         },
       });
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "client"),
           manifest: true,
           ssrManifest: true,
-          rollupOptions: { input: "virtual:vinext-client-entry" },
+          rollupOptions: { input: "virtual:xnext-client-entry" },
         },
       });
     }
@@ -759,7 +759,7 @@ describe("Production build", () => {
       const indexRes = await fetch(`${prodUrl}/`);
       expect(indexRes.status).toBe(200);
       const indexHtml = await indexRes.text();
-      expect(indexHtml).toContain("Hello, vinext!");
+      expect(indexHtml).toContain("Hello, xnext!");
       expect(indexHtml).toContain("__NEXT_DATA__");
 
       // Test: about page renders
@@ -869,30 +869,30 @@ describe("Production server middleware (Pages Router)", () => {
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "server"),
-          ssr: "virtual:vinext-server-entry",
+          ssr: "virtual:xnext-server-entry",
           rollupOptions: { output: { entryFileNames: "entry.js" } },
         },
       });
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "client"),
           manifest: true,
           ssrManifest: true,
-          rollupOptions: { input: "virtual:vinext-client-entry" },
+          rollupOptions: { input: "virtual:xnext-client-entry" },
         },
       });
     }
 
     const { startProdServer } = await import(
-      "../packages/vinext/src/server/prod-server.js"
+      "../packages/xnext/src/server/prod-server.js"
     );
     prodServer = await startProdServer({
       port: 0,
@@ -963,7 +963,7 @@ describe("Production server middleware (Pages Router)", () => {
     const res = await fetch(`${prodUrl}/`);
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("Hello, vinext!");
+    expect(html).toContain("Hello, xnext!");
   });
 });
 
@@ -981,30 +981,30 @@ describe("Production server next.config.js features (Pages Router)", () => {
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "server"),
-          ssr: "virtual:vinext-server-entry",
+          ssr: "virtual:xnext-server-entry",
           rollupOptions: { output: { entryFileNames: "entry.js" } },
         },
       });
       await build({
         root: FIXTURE_DIR,
         configFile: false,
-        plugins: [vinext()],
+        plugins: [xnext()],
         logLevel: "silent",
         build: {
           outDir: path.join(outDir, "client"),
           manifest: true,
           ssrManifest: true,
-          rollupOptions: { input: "virtual:vinext-client-entry" },
+          rollupOptions: { input: "virtual:xnext-client-entry" },
         },
       });
     }
 
     const { startProdServer } = await import(
-      "../packages/vinext/src/server/prod-server.js"
+      "../packages/xnext/src/server/prod-server.js"
     );
     prodServer = await startProdServer({
       port: 0,
@@ -1021,15 +1021,15 @@ describe("Production server next.config.js features (Pages Router)", () => {
     }
   });
 
-  it("server entry exports vinextConfig with correct shape", async () => {
+  it("server entry exports xnextConfig with correct shape", async () => {
     const serverEntryPath = path.join(outDir, "server", "entry.js");
     const serverEntry = await import(serverEntryPath);
-    expect(serverEntry.vinextConfig).toBeDefined();
-    expect(serverEntry.vinextConfig.redirects).toBeInstanceOf(Array);
-    expect(serverEntry.vinextConfig.rewrites).toBeDefined();
-    expect(serverEntry.vinextConfig.headers).toBeInstanceOf(Array);
-    expect(typeof serverEntry.vinextConfig.basePath).toBe("string");
-    expect(typeof serverEntry.vinextConfig.trailingSlash).toBe("boolean");
+    expect(serverEntry.xnextConfig).toBeDefined();
+    expect(serverEntry.xnextConfig.redirects).toBeInstanceOf(Array);
+    expect(serverEntry.xnextConfig.rewrites).toBeDefined();
+    expect(serverEntry.xnextConfig.headers).toBeInstanceOf(Array);
+    expect(typeof serverEntry.xnextConfig.basePath).toBe("string");
+    expect(typeof serverEntry.xnextConfig.trailingSlash).toBe("boolean");
   });
 
   it("applies redirects from next.config.js (/old-about -> /about)", async () => {
@@ -1055,14 +1055,14 @@ describe("Production server next.config.js features (Pages Router)", () => {
   it("applies custom headers from next.config.js on /api routes", async () => {
     const res = await fetch(`${prodUrl}/api/hello`);
     expect(res.status).toBe(200);
-    expect(res.headers.get("x-custom-header")).toBe("vinext");
+    expect(res.headers.get("x-custom-header")).toBe("xnext");
   });
 
   it("serves normal pages unaffected by config rules", async () => {
     const res = await fetch(`${prodUrl}/`);
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("Hello, vinext!");
+    expect(html).toContain("Hello, xnext!");
   });
 });
 
@@ -1074,7 +1074,7 @@ describe("Static export (Pages Router)", () => {
     server = await createServer({
       root: FIXTURE_DIR,
       configFile: false,
-      plugins: [vinext()],
+      plugins: [xnext()],
       server: { port: 0 },
       logLevel: "silent",
     });
@@ -1088,13 +1088,13 @@ describe("Static export (Pages Router)", () => {
 
   it("exports static pages to HTML files", async () => {
     const { staticExportPages } = await import(
-      "../packages/vinext/src/build/static-export.js"
+      "../packages/xnext/src/build/static-export.js"
     );
     const { pagesRouter, apiRouter } = await import(
-      "../packages/vinext/src/routing/pages-router.js"
+      "../packages/xnext/src/routing/pages-router.js"
     );
     const { resolveNextConfig } = await import(
-      "../packages/vinext/src/config/next-config.js"
+      "../packages/xnext/src/config/next-config.js"
     );
 
     const pagesDir = path.resolve(FIXTURE_DIR, "pages");
@@ -1121,7 +1121,7 @@ describe("Static export (Pages Router)", () => {
       "utf-8",
     );
     expect(indexHtml).toContain("<!DOCTYPE html>");
-    expect(indexHtml).toContain("Hello, vinext!");
+    expect(indexHtml).toContain("Hello, xnext!");
 
     // About page
     expect(result.files).toContain("about.html");
@@ -1171,13 +1171,13 @@ describe("Static export (Pages Router)", () => {
   it("reports errors for pages using getServerSideProps", async () => {
     // The result from the first test should have errors for SSR-only pages
     const { staticExportPages } = await import(
-      "../packages/vinext/src/build/static-export.js"
+      "../packages/xnext/src/build/static-export.js"
     );
     const { pagesRouter, apiRouter } = await import(
-      "../packages/vinext/src/routing/pages-router.js"
+      "../packages/xnext/src/routing/pages-router.js"
     );
     const { resolveNextConfig } = await import(
-      "../packages/vinext/src/config/next-config.js"
+      "../packages/xnext/src/config/next-config.js"
     );
 
     const pagesDir = path.resolve(FIXTURE_DIR, "pages");
@@ -1219,13 +1219,13 @@ describe("Static export (Pages Router)", () => {
 
   it("respects trailingSlash config", async () => {
     const { staticExportPages } = await import(
-      "../packages/vinext/src/build/static-export.js"
+      "../packages/xnext/src/build/static-export.js"
     );
     const { pagesRouter, apiRouter } = await import(
-      "../packages/vinext/src/routing/pages-router.js"
+      "../packages/xnext/src/routing/pages-router.js"
     );
     const { resolveNextConfig } = await import(
-      "../packages/vinext/src/config/next-config.js"
+      "../packages/xnext/src/config/next-config.js"
     );
 
     const pagesDir = path.resolve(FIXTURE_DIR, "pages");

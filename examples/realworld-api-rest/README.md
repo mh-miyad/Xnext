@@ -1,6 +1,6 @@
 # API Routes with REST
 
-A [Next.js API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) example running on Cloudflare Workers via vinext. Demonstrates how to build a REST API using the Pages Router `pages/api/` convention.
+A [Next.js API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) example running on Cloudflare Workers via XNEXT. Demonstrates how to build a REST API using the Pages Router `pages/api/` convention.
 
 ## How to use
 
